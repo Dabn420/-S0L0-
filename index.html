@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Scaped">
+<meta name="theme-color" content="#1e1a14">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" href="icons/favicon.png">
+<title>Scaped</title>
+<link rel="stylesheet" href="scaped.css">
+</head>
+<body class="menu">
+<div id="stage">
+  <img id="scene" src="menu/scene.png" alt="">
+  <img id="menupic" alt="Scaped: Autoscape and Oddscape">
+  <button class="card" id="card-auto" aria-label="Play Autoscape"></button>
+  <button class="card" id="card-odd" aria-label="Play Oddscape"></button>
+  <button id="gear" aria-label="Settings">&#9881;</button>
+</div>
+
+<div id="install" hidden>
+  <b>Add Scaped to your Home Screen</b>
+  <span id="install-how"></span>
+  <button id="install-close" aria-label="Close">&#10005;</button>
+</div>
+
+<div id="settings" hidden>
+  <div class="panel">
+    <h2>SCAPED</h2>
+    <label>Your character's name
+      <input id="name" maxlength="12" autocomplete="off" autocapitalize="words" spellcheck="false">
+    </label>
+    <p class="small">Up to 12 letters or numbers. Used when a game makes your character for the first time.</p>
+    <h3>Saves</h3>
+    <p class="small">Your characters are saved on this device, in this browser. On iPhone and iPad, play from the
+      Home Screen icon (Share, then Add to Home Screen): Safari can clear the saves of sites that are only opened in
+      Safari and not used for a week.</p>
+    <button id="settings-close" class="wide">Done</button>
+    <p class="tiny">Dabns Domain. Personal use only: the game files are Jagex's (RuneScape).</p>
+  </div>
+</div>
+<script src="res.js"></script>
+<script src="menu.js"></script>
+</body>
+</html>

@@ -1,0 +1,69 @@
+html, body {
+  margin: 0; padding: 0; height: 100%; overflow: hidden;
+  background: #1e1a14; color: #d8c8a8;
+  font-family: Georgia, "Times New Roman", serif;
+  -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior: none;
+}
+canvas#view { position: fixed; left: 0; top: 0; display: block; touch-action: none; }
+
+/* loading screen: same look as the phone app's */
+#loading {
+  position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center; padding: 20px; box-sizing: border-box;
+}
+#logo { width: min(34vmin, 220px); height: min(34vmin, 220px); object-fit: contain; image-rendering: auto; }
+#title { color: #ffcf3f; font-weight: bold; font-size: min(8.5vmin, 54px); margin-top: 2.5vmin; letter-spacing: 0.04em;
+  text-shadow: 0 2px 0 #000; }
+#status { font-size: min(4.2vmin, 22px); margin-top: 2.5vmin; min-height: 1.3em; }
+#bar { width: min(64vmin, 420px); height: min(3.5vmin, 18px); margin-top: 2vmin; background: #2b251c;
+  border: 2px solid #6b5e4a; position: relative; overflow: hidden; }
+#fill { position: absolute; left: 3px; top: 3px; bottom: 3px; width: 0; background: #ffcf3f; }
+#fill.moving { width: 22%; animation: slide 1.6s ease-in-out infinite alternate; }
+@keyframes slide { from { left: 3px; } to { left: calc(78% - 3px); } }
+#hint { font-size: min(3.4vmin, 17px); margin-top: 3vmin; opacity: 0.9; max-width: 34em; }
+#loading.failed #fill { display: none; }
+#loading.failed #status { color: #ff9a7a; }
+
+/* held upright: the loading screen turns with the game */
+body.turned #loading { transform-origin: top left; transform: rotate(90deg) translateY(-100vw); width: 100vh; height: 100vw; inset: auto; left: 0; top: 0; }
+
+body.ingame #back { display: none; }
+#back {
+  position: fixed; z-index: 5; left: max(6px, env(safe-area-inset-left)); top: max(6px, env(safe-area-inset-top));
+  font: bold 13px Georgia, serif; color: #ffcf3f; background: rgba(30, 26, 20, 0.72);
+  border: 1px solid #6b5e4a; border-radius: 6px; padding: 5px 9px; opacity: 0.75;
+}
+body.turned body.ingame #back { display: none; }
+#back { left: auto; top: max(6px, env(safe-area-inset-top)); right: max(6px, env(safe-area-inset-right)); transform: rotate(90deg); transform-origin: center; }
+
+/* ---- the menu ---------------------------------------------------------------------------------------- */
+body.menu { background: #1e1a14; }
+#stage { position: fixed; overflow: hidden; }
+#scene { position: absolute; object-fit: cover; image-rendering: auto; }
+#menupic { position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; }
+.card { position: absolute; background: transparent; border: 0; padding: 0; margin: 0; cursor: pointer; border-radius: 4px; }
+.card:active { background: rgba(0, 0, 0, 0.28); }
+#gear { position: absolute; background: rgba(30, 26, 20, 0.55); color: #ffcf3f; border: 1px solid rgba(107, 94, 74, 0.8);
+  border-radius: 50%; line-height: 1; padding: 0; cursor: pointer; }
+#install { position: fixed; left: max(8px, env(safe-area-inset-left)); right: max(8px, env(safe-area-inset-right)); top: max(8px, env(safe-area-inset-top)); z-index: 10;
+  background: #2b251c; border: 2px solid #ffcf3f; border-radius: 10px; padding: 10px 36px 10px 12px;
+  font-size: 15px; line-height: 1.35; color: #f3e6c8; box-shadow: 0 4px 18px rgba(0, 0, 0, 0.6); }
+#install b { color: #ffcf3f; display: block; margin-bottom: 2px; }
+#install-close { position: absolute; right: 6px; top: 6px; background: none; border: 0; color: #d8c8a8; font-size: 18px; }
+#settings { position: fixed; inset: 0; z-index: 20; background: rgba(0, 0, 0, 0.6); display: flex; align-items: center; justify-content: center; }
+#settings[hidden], #install[hidden] { display: none; }
+#settings .panel { background: #2b251c; border: 2px solid #6b5e4a; border-radius: 10px; padding: 16px 18px; width: min(92vw, 420px);
+  max-height: 90vh; overflow: auto; box-sizing: border-box; color: #f3e6c8; }
+#settings h2 { margin: 0 0 10px; color: #ffcf3f; letter-spacing: 0.06em; text-align: center; }
+#settings h3 { margin: 14px 0 4px; color: #ffcf3f; font-size: 16px; }
+#settings label { display: block; font-size: 15px; }
+#settings input { display: block; width: 100%; box-sizing: border-box; margin-top: 6px; font: 18px Georgia, serif;
+  padding: 8px 10px; background: #1e1a14; color: #ffcf3f; border: 1px solid #6b5e4a; border-radius: 6px;
+  -webkit-user-select: text; user-select: text; }
+#settings .small { font-size: 13px; color: #d8c8a8; margin: 6px 0; line-height: 1.4; }
+#settings .tiny { font-size: 11px; color: #9a8d75; margin: 12px 0 0; text-align: center; }
+#settings button.wide { width: 100%; margin-top: 12px; font: bold 17px Georgia, serif; padding: 10px; color: #1e1a14;
+  background: linear-gradient(#ffd75a, #e0a81e); border: 1px solid #8f6a10; border-radius: 6px; }
+@media (orientation: landscape) { #install { right: auto; width: min(56vw, 560px); } }
