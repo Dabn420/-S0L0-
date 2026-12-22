@@ -61,7 +61,9 @@
 
   // ---- canvas -----------------------------------------------------------------------------------------------------------
   const cv = document.getElementById("slotview");
-  const g = cv.getContext("2d");
+  const screenG = cv.getContext("2d");
+  let g = screenG;           // what the drawing below draws on: the screen, or the box (see frame())
+  const box = document.createElement("canvas"), boxG = box.getContext("2d");
   let scale = 1, offX = 0, offY = 0, dpr = 1;
   function resize() {
     dpr = Math.min(3, window.devicePixelRatio || 1);
@@ -1286,15 +1288,33 @@
     if (!game) return;
     stepReels(dt, now);
     buttons = [];
-    g.setTransform(1, 0, 0, 1, 0, 0);
-    g.fillStyle = "#0e0c09";
-    g.fillRect(0, 0, cv.width, cv.height);
-    g.setTransform(scale * dpr, 0, 0, scale * dpr, offX * dpr, offY * dpr);
+    screenG.setTransform(1, 0, 0, 1, 0, 0);
+    screenG.fillStyle = "#0e0c09";
+    screenG.fillRect(0, 0, cv.width, cv.height);
+    // The page is pixel art (the games' bitmap fonts). A phone shows it at 2x-3x, drawn straight on the screen.
+    // A PC window or an iPad held sideways shows it smaller, where hard edges drop or double rows of pixels and
+    // letters break up: there the page is drawn in a box at 1x (under 1x) or 2x, then smoothly sized to fit.
+    const es = scale * dpr;
+    const k = es >= 2 || Math.abs(es - Math.round(es)) < 0.02 ? 0 : es < 1 ? 1 : 2;
+    if (k) {
+      if (box.width !== W * k) { box.width = W * k; box.height = H * k; }
+      g = boxG;
+      g.setTransform(k, 0, 0, k, 0, 0);
+    } else {
+      g = screenG;
+      g.setTransform(es, 0, 0, es, offX * dpr, offY * dpr);
+    }
     g.imageSmoothingEnabled = false;
     drawMain(now, dt);
     if (overlay) drawOverlay(now);
     drawToasts(now);
     drawBanner(now, dt);
+    if (k) {
+      g = screenG;
+      g.imageSmoothingEnabled = true;
+      g.imageSmoothingQuality = "high";
+      g.drawImage(box, offX * dpr, offY * dpr, W * es, H * es);
+    }
   }
 
   document.addEventListener("visibilitychange", () => {

@@ -35,6 +35,8 @@ function offscreen(w, h) {
 const scr = offscreen(SW, SH);
 let under = offscreen(LW, LH), over = offscreen(LW, LH);
 let underSeen = -1, overSeen = -1;
+// Hard-edged doubled copies of the two layers, for screens that show the game between 1x and 2x its size
+let under2 = null, over2 = null, under2Seen = -2, over2Seen = -2;
 const panels = new Int32Array(9 * 32);
 let panelCount = 0, inGame = false, soundMode = 0, dirty = false, frames = 0;
 
@@ -176,10 +178,10 @@ function draw() {
   if (f.rot) ctx.setTransform(0, 1, -1, 0, view.width, 0);   // quarter turn clockwise
   ctx.translate(f.ox, f.oy);
   ctx.scale(f.s, f.s);
-  ctx.imageSmoothingEnabled = false;
-  ctx.drawImage(under.c, 0, 0);
+  const mode = layerMode(f.s);
+  drawLayer(under, mode, true);
   ctx.imageSmoothingEnabled = true;
-  ctx.imageSmoothingQuality = "medium";
+  ctx.imageSmoothingQuality = mode === 1 ? "high" : "medium";
   for (let i = 0; i < panelCount; i++) {
     const o = i * 9;
     ctx.globalAlpha = panels[o + 8] / 255;
@@ -187,9 +189,43 @@ function draw() {
       panels[o + 4], panels[o + 5], panels[o + 6], panels[o + 7]);
   }
   ctx.globalAlpha = 1;
-  ctx.imageSmoothingEnabled = false;
-  ctx.drawImage(over.c, 0, 0);
+  drawLayer(over, mode, false);
   drawMenuButton();
+}
+
+// The layout is pixel art (text and buttons drawn with the game's bitmap fonts), made for whole-number sizes.
+// A phone shows it at 2x-3x, where hard-edged pixels look right. A PC window is often shorter than the game,
+// and an iPad held sideways shows it at about 1.6x: there hard edges drop or double whole rows of pixels and
+// letters break up. So: under 1x it is shrunk smoothly; between 1x and 2x it is first doubled with hard edges,
+// then smoothly shrunk to fit (crisp, and every pixel the same size).
+function layerMode(s) {
+  if (s >= 2 || Math.abs(s - Math.round(s)) < 0.02) return 0;   // hard edges
+  return s < 1 ? 1 : 2;                                          // 1: smooth shrink, 2: double, then smooth
+}
+function drawLayer(layer, mode, isUnder) {
+  if (mode === 0) {
+    ctx.imageSmoothingEnabled = false;
+    ctx.drawImage(layer.c, 0, 0);
+    return;
+  }
+  ctx.imageSmoothingEnabled = true;
+  ctx.imageSmoothingQuality = "high";
+  if (mode === 1) { ctx.drawImage(layer.c, 0, 0); return; }
+  let big = isUnder ? under2 : over2;
+  if (!big || big.width !== LW * 2 || big.height !== LH * 2) {
+    big = document.createElement("canvas");
+    big.width = LW * 2; big.height = LH * 2;
+    if (isUnder) { under2 = big; under2Seen = -2; } else { over2 = big; over2Seen = -2; }
+  }
+  const seen = isUnder ? underSeen : overSeen;
+  if ((isUnder ? under2Seen : over2Seen) !== seen) {
+    const x = big.getContext("2d");
+    x.imageSmoothingEnabled = false;
+    x.clearRect(0, 0, big.width, big.height);
+    x.drawImage(layer.c, 0, 0, big.width, big.height);
+    if (isUnder) under2Seen = seen; else over2Seen = seen;
+  }
+  ctx.drawImage(big, 0, 0, LW, LH);
 }
 
 // The page's own button back to the Scaped menu, drawn in the game's style in a free corner of the layout.
@@ -387,6 +423,7 @@ function playerName() {
     LH = await M.layoutHeight();
     under = offscreen(LW, LH);
     over = offscreen(LW, LH);
+    under2 = over2 = null;
     resize();
     Main = M;
     await Main.start("/files/" + GAME + "/", GAMES[GAME].pack || "games/" + GAME + "/files.zip", version, playerName());
