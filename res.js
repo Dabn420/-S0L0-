@@ -74,4 +74,5 @@ const Res = (() => {
 const Nav = {
   menu() { location.href = SINGLE ? Res.self() : "index.html"; },
   play(game) { location.href = (SINGLE ? Res.self() : "play.html") + "?game=" + game; },
+  slotscape() { location.href = SINGLE ? Res.self() + "?game=slotscape" : "slotscape/index.html"; },
 };

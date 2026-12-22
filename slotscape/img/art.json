@@ -1,0 +1,504 @@
+{
+ "symbols": {
+  "size": 32,
+  "keys": [
+   "wild",
+   "dplate",
+   "dhelm",
+   "whip",
+   "rplate",
+   "rscim",
+   "blood",
+   "death",
+   "fire",
+   "water",
+   "air",
+   "clue",
+   "casket",
+   "coins",
+   "coins5",
+   "lamp",
+   "diamond",
+   "rspear",
+   "loop",
+   "tooth",
+   "dmed",
+   "dspear",
+   "shield",
+   "gcape",
+   "gcapet",
+   "ghood"
+  ]
+ },
+ "gear": {
+  "size": 32,
+  "sets": [
+   "Bronze",
+   "Iron",
+   "Steel",
+   "Black",
+   "Mithril",
+   "Adamant",
+   "Rune",
+   "Dragon"
+  ],
+  "pieces": [
+   "Full helm",
+   "Platebody",
+   "Platelegs",
+   "Shield",
+   "Scimitar"
+  ],
+  "ids": {
+   "Bronze": [
+    1155,
+    1117,
+    1075,
+    1189,
+    1321
+   ],
+   "Iron": [
+    1153,
+    1115,
+    1067,
+    1191,
+    1323
+   ],
+   "Steel": [
+    1157,
+    1119,
+    1069,
+    1193,
+    1325
+   ],
+   "Black": [
+    1165,
+    1125,
+    1077,
+    1195,
+    1327
+   ],
+   "Mithril": [
+    1159,
+    1121,
+    1071,
+    1197,
+    1329
+   ],
+   "Adamant": [
+    1161,
+    1123,
+    1073,
+    1199,
+    1331
+   ],
+   "Rune": [
+    1163,
+    1127,
+    1079,
+    1201,
+    1333
+   ],
+   "Dragon": [
+    11335,
+    11898,
+    4087,
+    1187,
+    4587
+   ]
+  }
+ },
+ "pets": {
+  "size": 96,
+  "frames": 8,
+  "perRow": 2,
+  "list": [
+   {
+    "name": "Chick",
+    "item": 11810,
+    "tier": 0
+   },
+   {
+    "name": "Calf",
+    "item": 11811,
+    "tier": 0
+   },
+   {
+    "name": "Goblin runt",
+    "item": 11812,
+    "tier": 0
+   },
+   {
+    "name": "Pebble crab",
+    "item": 11813,
+    "tier": 1
+   },
+   {
+    "name": "Bat pup",
+    "item": 11814,
+    "tier": 1
+   },
+   {
+    "name": "Lefty",
+    "item": 11815,
+    "tier": 1
+   },
+   {
+    "name": "Wee barbarian",
+    "item": 11816,
+    "tier": 1
+   },
+   {
+    "name": "Bonesy",
+    "item": 11817,
+    "tier": 2
+   },
+   {
+    "name": "Little giant",
+    "item": 11818,
+    "tier": 2
+   },
+   {
+    "name": "Magic hatchet",
+    "item": 11819,
+    "tier": 2
+   },
+   {
+    "name": "Ghostling",
+    "item": 11820,
+    "tier": 2
+   },
+   {
+    "name": "Mossling",
+    "item": 11821,
+    "tier": 3
+   },
+   {
+    "name": "Wailer",
+    "item": 11822,
+    "tier": 3
+   },
+   {
+    "name": "Chaos dwarfling",
+    "item": 11823,
+    "tier": 3
+   },
+   {
+    "name": "Squire",
+    "item": 11824,
+    "tier": 3
+   },
+   {
+    "name": "Cinderling",
+    "item": 11825,
+    "tier": 4
+   },
+   {
+    "name": "Dagannoth pup",
+    "item": 11826,
+    "tier": 4
+   },
+   {
+    "name": "Veldling",
+    "item": 11827,
+    "tier": 4
+   },
+   {
+    "name": "Dust mite",
+    "item": 11828,
+    "tier": 4
+   },
+   {
+    "name": "Hellpup",
+    "item": 11829,
+    "tier": 5
+   },
+   {
+    "name": "Lil' demon",
+    "item": 11830,
+    "tier": 5
+   },
+   {
+    "name": "Gargoyle hatchling",
+    "item": 11831,
+    "tier": 5
+   },
+   {
+    "name": "Blue dragonling",
+    "item": 11832,
+    "tier": 5
+   },
+   {
+    "name": "Elfling",
+    "item": 11833,
+    "tier": 5
+   },
+   {
+    "name": "Abyssal whelp",
+    "item": 11834,
+    "tier": 6
+   },
+   {
+    "name": "Nechling",
+    "item": 11835,
+    "tier": 6
+   },
+   {
+    "name": "Bronze dragonet",
+    "item": 11836,
+    "tier": 6
+   },
+   {
+    "name": "Black demonling",
+    "item": 11837,
+    "tier": 7
+   },
+   {
+    "name": "Steel dragonet",
+    "item": 11838,
+    "tier": 7
+   },
+   {
+    "name": "Prince Black Dragon",
+    "item": 11839,
+    "tier": 7
+   },
+   {
+    "name": "Zero",
+    "item": 11840,
+    "tier": 8
+   },
+   {
+    "name": "Little Rex",
+    "item": 11841,
+    "tier": 6
+   },
+   {
+    "name": "Little Prime",
+    "item": 11842,
+    "tier": 6
+   },
+   {
+    "name": "Little Supreme",
+    "item": 11843,
+    "tier": 6
+   },
+   {
+    "name": "Kalphite princess",
+    "item": 11844,
+    "tier": 7
+   },
+   {
+    "name": "Chaos sprite",
+    "item": 11845,
+    "tier": 7
+   },
+   {
+    "name": "TzRek-Jad",
+    "item": 11846,
+    "tier": 7
+   },
+   {
+    "name": "Zoey",
+    "item": 11847,
+    "tier": 7
+   },
+   {
+    "name": "Finn",
+    "item": 11848,
+    "tier": 7
+   },
+   {
+    "name": "Lil' lad",
+    "item": 11860,
+    "tier": 0
+   },
+   {
+    "name": "Ratling",
+    "item": 11861,
+    "tier": 0
+   },
+   {
+    "name": "Kharid cadet",
+    "item": 11862,
+    "tier": 1
+   },
+   {
+    "name": "Druidling",
+    "item": 11863,
+    "tier": 1
+   },
+   {
+    "name": "Wizling",
+    "item": 11864,
+    "tier": 1
+   },
+   {
+    "name": "Stubby",
+    "item": 11865,
+    "tier": 1
+   },
+   {
+    "name": "Guardling",
+    "item": 11866,
+    "tier": 1
+   },
+   {
+    "name": "Froglet",
+    "item": 11867,
+    "tier": 1
+   },
+   {
+    "name": "Zombling",
+    "item": 11868,
+    "tier": 2
+   },
+   {
+    "name": "Count Nibbles",
+    "item": 11869,
+    "tier": 6
+   },
+   {
+    "name": "Delri-tot",
+    "item": 11870,
+    "tier": 5
+   },
+   {
+    "name": "Hobling",
+    "item": 11871,
+    "tier": 2
+   },
+   {
+    "name": "Kalphite larva",
+    "item": 11872,
+    "tier": 2
+   },
+   {
+    "name": "Knightling",
+    "item": 11873,
+    "tier": 2
+   },
+   {
+    "name": "Ghoulet",
+    "item": 11874,
+    "tier": 3
+   },
+   {
+    "name": "Earthling",
+    "item": 11875,
+    "tier": 3
+   },
+   {
+    "name": "Frostling",
+    "item": 11876,
+    "tier": 3
+   },
+   {
+    "name": "Jogrelet",
+    "item": 11877,
+    "tier": 3
+   },
+   {
+    "name": "Mageling",
+    "item": 11878,
+    "tier": 3
+   },
+   {
+    "name": "Banditling",
+    "item": 11879,
+    "tier": 3
+   },
+   {
+    "name": "Icicle",
+    "item": 11880,
+    "tier": 3
+   },
+   {
+    "name": "Spiderling",
+    "item": 11881,
+    "tier": 3
+   },
+   {
+    "name": "Embermage",
+    "item": 11882,
+    "tier": 4
+   },
+   {
+    "name": "Vamplet",
+    "item": 11883,
+    "tier": 4
+   },
+   {
+    "name": "Hur-tot",
+    "item": 11884,
+    "tier": 4
+   },
+   {
+    "name": "Green dragonling",
+    "item": 11885,
+    "tier": 5
+   },
+   {
+    "name": "Shadeling",
+    "item": 11886,
+    "tier": 4
+   },
+   {
+    "name": "Kalphite cadet",
+    "item": 11887,
+    "tier": 4
+   },
+   {
+    "name": "Greater demonling",
+    "item": 11888,
+    "tier": 5
+   },
+   {
+    "name": "Mej-tot",
+    "item": 11889,
+    "tier": 5
+   },
+   {
+    "name": "Titanling",
+    "item": 11890,
+    "tier": 6
+   },
+   {
+    "name": "Xil-tot",
+    "item": 11891,
+    "tier": 5
+   },
+   {
+    "name": "Kalphite sentry",
+    "item": 11892,
+    "tier": 6
+   },
+   {
+    "name": "Ket-tot",
+    "item": 11893,
+    "tier": 6
+   },
+   {
+    "name": "Red dragonling",
+    "item": 11894,
+    "tier": 6
+   },
+   {
+    "name": "Werepup",
+    "item": 11895,
+    "tier": 5
+   }
+  ]
+ },
+ "tiers": [
+  "Common",
+  "Uncommon",
+  "Rare",
+  "Epic",
+  "Legendary",
+  "Mythic",
+  "Relic",
+  "Primordial",
+  "Dabn's"
+ ]
+}

@@ -7,6 +7,9 @@
 const GAMES = {
   autoscape: { name: "Autoscape", logo: "icons/autoscape.png", size: [1040, 480], menu: [6, 446, 80, 28] },
   oddscape: { name: "Oddscape", logo: "icons/oddscape.png", size: [480, 1040], menu: [404, 62, 72, 26] },
+  // Petscape's game files are Oddscape's client files (the same cache) and its own server files
+  petscape: { name: "Petscape", logo: "icons/petscape.png", size: [480, 1040], menu: [404, 62, 72, 26],
+              pack: "games/oddscape/files.zip#client/+games/petscape/files.zip" },
 };
 const params = new URLSearchParams(location.search);
 const GAME = GAMES[params.get("game")] ? params.get("game") : "autoscape";
@@ -93,6 +96,30 @@ async function Java_web_Main_fetchPack(lib, url) {
   }
 }
 async function Java_web_Main_soundMode(lib, m) { soundMode = m; Sound.update(); }
+
+// The pets, Dabn's Gear and trophies both games share: kept for the menu's Collection screen.
+async function Java_web_Main_shared(lib, text) {
+  try { localStorage.setItem("scaped.shared", String(text)); } catch (e) {}
+}
+
+// Slotscape (a plain page) bets Autoscape's gold: Autoscape tells it the Coin Bag, and takes in what Slotscape
+// won or spent (server/friends/SlotGold.java). Both numbers are kept in localStorage for the two pages.
+const utf8 = new TextEncoder();
+const javaBytes = (t) => { const u = utf8.encode(t || ""); return new Int8Array(u.buffer, u.byteOffset, u.byteLength); };   // byte[] is signed
+async function Java_web_Main_goldSlot(lib) {
+  let t = null;
+  try { t = localStorage.getItem("scaped.gold.slot"); } catch (e) {}
+  return javaBytes(t);
+}
+async function Java_web_Main_goldAuto(lib, text) {
+  try { localStorage.setItem("scaped.gold.auto", String(text)); } catch (e) {}
+}
+// Slotscape's trophies and the Gambler cape, for the games to take into their shared file when they start
+async function Java_web_Main_slotShared(lib) {
+  let t = null;
+  try { t = localStorage.getItem("scaped.slot.shared"); } catch (e) {}
+  return javaBytes(t);
+}
 
 // ---- drawing ---------------------------------------------------------------------------------------------
 
@@ -344,7 +371,8 @@ function playerName() {
     await cheerpjInit({
       version: 8,
       status: "none",
-      natives: { Java_web_Main_present, Java_web_Main_status, Java_web_Main_sfx, Java_web_Main_soundMode, Java_web_Main_fetchPack },
+      natives: { Java_web_Main_present, Java_web_Main_status, Java_web_Main_sfx, Java_web_Main_soundMode, Java_web_Main_fetchPack, Java_web_Main_shared,
+        Java_web_Main_goldSlot, Java_web_Main_goldAuto, Java_web_Main_slotShared },
     });
     statusEl.textContent = "Loading " + GAMES[GAME].name + "...";
     let version = "1";
@@ -361,7 +389,7 @@ function playerName() {
     over = offscreen(LW, LH);
     resize();
     Main = M;
-    await Main.start("/files/" + GAME + "/", "games/" + GAME + "/files.zip", version, playerName());
+    await Main.start("/files/" + GAME + "/", GAMES[GAME].pack || "games/" + GAME + "/files.zip", version, playerName());
     if (document.hidden) setPaused(true);
   } catch (e) {
     console.error(e);

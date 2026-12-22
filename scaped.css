@@ -45,6 +45,12 @@ body.menu { background: #1e1a14; }
 #menupic { position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; }
 .card { position: absolute; background: transparent; border: 0; padding: 0; margin: 0; cursor: pointer; border-radius: 4px; }
 .card:active { background: rgba(0, 0, 0, 0.28); }
+#soon { position: fixed; left: 50%; bottom: 12%; transform: translateX(-50%); z-index: 30; background: #2b251c; color: #ffcf3f;
+  border: 2px solid #ffcf3f; border-radius: 8px; padding: 8px 16px; font: bold 17px Georgia, serif; box-shadow: 0 4px 18px rgba(0, 0, 0, 0.6); }
+#soon[hidden] { display: none; }
+#collect { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+#collect[hidden], #coll-back[hidden] { display: none; }
+#coll-back { z-index: 2; }
 #gear { position: absolute; background: rgba(30, 26, 20, 0.55); color: #ffcf3f; border: 1px solid rgba(107, 94, 74, 0.8);
   border-radius: 50%; line-height: 1; padding: 0; cursor: pointer; }
 #install { position: fixed; left: max(8px, env(safe-area-inset-left)); right: max(8px, env(safe-area-inset-right)); top: max(8px, env(safe-area-inset-top)); z-index: 10;
