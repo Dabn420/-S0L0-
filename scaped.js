@@ -394,11 +394,21 @@ const Sound = (() => {
 
 // ---- start -----------------------------------------------------------------------------------------------
 
+// The saves keep the name they were started with (older versions saved under the name in the settings, so that one
+// is kept); the name you choose in the settings, which you can change any time, is the one the games show.
+function cleanName(n) { return (n || "").replace(/[^A-Za-z0-9 ]/g, "").replace(/\s+/g, " ").trim().slice(0, 12); }
+function saveName() {
+  let s = "";
+  try { s = localStorage.getItem("scaped.saveName") || ""; } catch (e) {}
+  if (!s) {
+    try { s = cleanName(localStorage.getItem("scaped.name")) || "Dabn"; localStorage.setItem("scaped.saveName", s); } catch (e) { s = "Dabn"; }
+  }
+  return s;
+}
 function playerName() {
   let n = "";
   try { n = localStorage.getItem("scaped.name") || ""; } catch (e) {}
-  n = n.replace(/[^A-Za-z0-9 ]/g, "").trim().slice(0, 12);
-  return n || "Dabn";
+  return cleanName(n) || "Dabn";
 }
 
 (async () => {
@@ -426,7 +436,7 @@ function playerName() {
     under2 = over2 = null;
     resize();
     Main = M;
-    await Main.start("/files/" + GAME + "/", GAMES[GAME].pack || "games/" + GAME + "/files.zip", version, playerName());
+    await Main.start("/files/" + GAME + "/", GAMES[GAME].pack || "games/" + GAME + "/files.zip", version, saveName(), playerName());
     if (document.hidden) setPaused(true);
   } catch (e) {
     console.error(e);

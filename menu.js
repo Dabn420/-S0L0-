@@ -174,6 +174,8 @@ const settings = document.getElementById("settings");
 const nameBox = document.getElementById("name");
 function cleanName(n) { return (n || "").replace(/[^A-Za-z0-9 ]/g, "").replace(/\s+/g, " ").trim().slice(0, 12); }
 function loadName() { try { return localStorage.getItem("scaped.name") || ""; } catch (e) { return ""; } }
+// the saves keep the name they were started with: note it before the name can change (see scaped.js saveName)
+try { if (!localStorage.getItem("scaped.saveName")) localStorage.setItem("scaped.saveName", cleanName(loadName()) || "Dabn"); } catch (e) {}
 gear.addEventListener("click", () => { nameBox.value = loadName() || "Dabn"; settings.hidden = false; });
 document.getElementById("settings-close").addEventListener("click", () => {
   const n = cleanName(nameBox.value);
